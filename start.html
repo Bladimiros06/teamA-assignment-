@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" xmlns="http://www.w3.org/1999/html">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
@@ -58,8 +58,8 @@
             .then(response => response.json())
             .then(jsonObject => {
                 if (jsonObject.status === "OK") {
-                    document.getElementById("message").innerHTML = "<a href='question.html'>First Question</a>";
                     setCookie("session", jsonObject.session, 1);
+                    location.href = "question.html"
                 } else {
 
                     document.getElementById("message").innerHTML = jsonObject.errorMessages;
