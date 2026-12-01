@@ -64,7 +64,11 @@ Nikolas: Landing page structure, logo, team section, play link, follow us, SEO, 
 
 
 
-### 1/12 SEVENTH meeting: started at 11:10
+### 1/12 SEVENTH meeting: started at 11:10 finished 13:45
 
 
-Started working on the 8  GitHub issues  
+Started working on the 8  GitHub issues.
+
+Ending the meeting by Bladimiros doing the #4 #2 #5 #1 and #7 issues
+
+
