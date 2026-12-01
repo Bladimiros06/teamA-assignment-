@@ -6,6 +6,7 @@
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Question</title>
+    <script src="js/instascan.min.js"></script>
 </head>
 <body>
  <h1>Question</h1>
@@ -16,6 +17,8 @@
 <div id="textbox">
     <p><label for="answer">Your answer:</label><input type="text" id="answer"></p>
     <p><input type="button" value="Submit" onclick="submitAnswer();"></p>
+    <p><input type="button" value="Scan QR code" onclick="startScanner();"></p>
+    <video id="preview" style="display: none; width: 100% "></video>
 </div>
 
  <div id="booleanButtons" style="display: none">
@@ -139,6 +142,28 @@
       document.getElementById("answer").value = value;
       submitAnswer();
   }
+
+  let scanner = new Instascan.Scanner({ video: document.getElementById("preview"), mirror: false});
+
+  scanner.addListener("scan", function (content) {
+     document.getElementById("answer").value = content;
+     scanner.stop();
+     document.getElementById("preview").style.display= "none";
+  });
+
+   function startScanner() {
+       Instascan.Camera.getCameras().then(function (cameras) {
+         if (cameras.length > 0) {
+             document.getElementById("preview").style.display = "block";
+             scanner.start(cameras[cameras.length - 1]);
+         } else {
+             document.getElementById("message").innerHTML = "No cameras found";
+         }
+       }).catch(function (e){
+           document.getElementById("message").innerHTML = "Could not open the camera";
+       });
+   }
+
 
       function sendAnswer() {
           fetch("https://codecyprus.org/th/api/answer?session=" + session + "&answer=" + currentAnswer)
