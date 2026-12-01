@@ -13,9 +13,26 @@
 
  <p id="questionText"></p>
 
+<div id="textbox">
+    <p><label for="answer">Your answer:</label><input type="text" id="answer"></p>
+    <p><input type="button" value="Submit" onclick="submitAnswer();"></p>
+</div>
 
- <p><label for="answer">Your answer:</label><input type="text" id="answer" required></p>
- <p><input type="submit" value="Submit" onclick="submitAnswer();"></p>
+ <div id="booleanButtons" style="display: none">
+     <input type="button" value="True" onclick="answerWith('True');">
+     <input type="button" value="False" onclick="answerWith('False');">
+ </div>
+
+ <div id="mcqButtons" style="display: none">
+     <input type="button" value="A" onclick="answerWith('A');">
+     <input type="button" value="B" onclick="answerWith('B');">
+     <input type="button" value="C" onclick="answerWith('C');">
+     <input type="button" value="D" onclick="answerWith('D');">
+
+ </div>
+
+
+
  <p><input type="submit" id="skipButton"  value="Skip" onclick="skipQuestion();"></p>
 
 
@@ -72,6 +89,26 @@
                     else {
                         document.getElementById("skipButton").style.display = "none";
                      }
+
+                    let type = jsonObject.questionType;
+
+                    document.getElementById("textbox").style.display = "none";
+                    document.getElementById("booleanButtons").style.display = "none";
+                    document.getElementById("mcqButtons").style.display = "none";
+
+                    if (type == "BOOLEAN") {
+                        document.getElementById("booleanButtons").style.display = "";
+                    } else if (type == "MCQ") {
+                        document.getElementById("mcqButtons").style.display = "";
+                    } else {
+                        document.getElementById("textbox").style.display = "";
+                        if (type == "INTEGER" || type == "NUMERIC") {
+                            document.getElementById("answer").type = "number";
+                            document.getElementById("answer").step = "any";
+                        } else {
+                            document.getElementById("answer").type = "text";
+                        }
+                    }
                 }
 
 
@@ -98,6 +135,11 @@
             sendAnswer();
        }
  }
+  function answerWith(value) {
+      document.getElementById("answer").value = value;
+      submitAnswer();
+  }
+
       function sendAnswer() {
           fetch("https://codecyprus.org/th/api/answer?session=" + session + "&answer=" + currentAnswer)
               .then(response => response.json())
