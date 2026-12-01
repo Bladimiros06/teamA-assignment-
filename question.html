@@ -62,6 +62,7 @@
                 if (jsonObject.status == "OK") {
 
                     document.getElementById("questionText").innerHTML = jsonObject.questionText;
+                    document.getElementById("answer").value = "";
                       requiresLocation = jsonObject["requires-location"];
                      if (jsonObject.canBeSkipped) {
                          document.getElementById("skipButton").style.display = "";
@@ -108,8 +109,7 @@
 
                           }
                           else {
-                              document.getElementById("message").innerHTML = "Correct";
-
+                              document.getElementById("message").innerHTML = "Correct! Next Question!";
                               getQuestion();
                           }
                       }
