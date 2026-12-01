@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Leaderboard</title>
+</head>
+<body>
+
+ <h1>Leaderboard</h1>
+
+
+ <table id="leaderboardTable">
+     <tr>
+         <th>Player</th>
+         <th>Score</th>
+     </tr>
+ </table>
+
+ <p id="message"></p>
+
+<script>
+
+    const params = new URLSearchParams(location.search);
+    let session = params.get("session");
+
+     function getLeaderboard() {
+         fetch("https://codecyprus.org/th/api/leaderboard?session=" + session + "&sorted&limit=10")
+              .then(response => response.json())
+              .then(jsonObject => {
+                  if (jsonObject.status === "OK") {
+                      let table = document.getElementById("leaderboardTable");
+                      let players = jsonObject.leaderboard;
+
+                      for (let i = 0; i < players.length; i++) {
+                          table.innerHTML += "<tr><td>" + players[i].player + "</td><td>" + players[i].score + "</td></tr>";
+                      }
+                  }
+                   else {
+                       document.getElementById("message").innerHTML = jsonObject.errorMessages;
+                  }
+              });
+     }
+
+     getLeaderboard();
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+</body>
+</html>

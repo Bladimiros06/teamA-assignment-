@@ -21,6 +21,7 @@
 
  <p id="message"></p>
  <p id="score"></p>
+ <p><a id="leaderboardLink" target="_blank">View Leaderboard</a></p>
 
 <script>
     function getCookie(cname) {
@@ -50,6 +51,7 @@
   }
 
   else {
+      document.getElementById("leaderboardLink").href = "leaderboard.html?session=" + session;
       getQuestion();
       getLocation();
       setInterval(getLocation, 60000);
