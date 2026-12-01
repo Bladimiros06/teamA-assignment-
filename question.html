@@ -41,6 +41,8 @@
     }
 
     let session = getCookie("session");
+    let requiresLocation = false;
+    let currentAnswer = "";
 
   if (session === "") {
 
@@ -60,7 +62,7 @@
                 if (jsonObject.status == "OK") {
 
                     document.getElementById("questionText").innerHTML = jsonObject.questionText;
-
+                      requiresLocation = jsonObject["requires-location"];
                      if (jsonObject.canBeSkipped) {
                          document.getElementById("skipButton").style.display = "";
                      }
@@ -78,45 +80,66 @@
             });
   }
 
+
  function submitAnswer() {
-      let answer = document.getElementById("answer").value;
+      currentAnswer = document.getElementById("answer").value;
 
-      if (answer === "") {
+      if (currentAnswer === "") {
           document.getElementById("message").innerHTML = "Please enter an answer";
-          return;
-
+            return;
       }
+       if (requiresLocation) {
+           navigator.geolocation.getCurrentPosition(sendLocationThenAnswer, showError);
+       }
+        else {
+            sendAnswer();
+       }
+ }
+      function sendAnswer() {
+          fetch("https://codecyprus.org/th/api/answer?session=" + session + "&answer=" + currentAnswer)
+              .then(response => response.json())
+              .then(jsonObject => {
+                  if (jsonObject.status == "OK") {
+                      if (jsonObject.correct) {
+                          if (jsonObject.completed) {
 
-      fetch("https://codecyprus.org/th/api/answer?session=" + session + "&answer=" + answer)
-            .then(response => response.json())
-            .then(jsonObject => {
-                if (jsonObject.status == "OK") {
-                  if (jsonObject.correct) {
-                      if (jsonObject.completed) {
+                              document.getElementById("message").innerHTML = "You finished the hunt!";
+                              getScore();
 
-                          document.getElementById("message").innerHTML = "You finished the hunt!";
-                          getScore();
+                          }
+                          else {
+                              document.getElementById("message").innerHTML = "Correct";
 
+                              getQuestion();
+                          }
                       }
+
                       else {
-                          document.getElementById("message").innerHTML = "Correct";
-
-                          getQuestion();
+                          document.getElementById("message").innerHTML = "Wrong";
                       }
+
+                  }
+                  else {
+                      document.getElementById("message").innerHTML = jsonObject.errorMessages;
                   }
 
-                     else {
-                         document.getElementById("message").innerHTML = "Wrong";
-                    }
 
-                }
-                   else {
-                       document.getElementById("message").innerHTML = jsonObject.errorMessages;
-                }
+              });
+      }
 
 
-            });
- }
+   function sendLocationThenAnswer(position) {
+      fetch("https://codecyprus.org/th/api/location?session=" + session + "&latitude=" +
+          position.coords.latitude + "&longitude="  + position.coords.longitude)
+                .then(response => response.json())
+                .then(jsonObject => {
+                    console.log(jsonObject);
+                    sendAnswer();
+                });
+   }
+
+
+
     function getScore() {
         fetch("https://codecyprus.org/th/api/score?session=" + session)
             .then(response => response.json())
