@@ -72,3 +72,15 @@ Started working on the 8  GitHub issues.
 Ending the meeting by Bladimiros doing the #4 #2 #5 #1 and #7 issues
 
 
+
+
+### 1/12 EIGHT meeting: started at 19:10 till 21:30
+
+
+Vladimiros will finish his part of the issues(#8) and then Nikolas will continue with the rest
+
+
+So Nikolas did the issue #6 
+
+
+
