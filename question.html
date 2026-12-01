@@ -13,8 +13,11 @@
 
  <p id="questionText"></p>
 
+
  <p><label for="answer">Your answer:</label><input type="text" id="answer" required></p>
  <p><input type="submit" value="Submit" onclick="submitAnswer();"></p>
+ <p><input type="submit" id="skipButton"  value="Skip" onclick="skipQuestion();"></p>
+
 
  <p id="message"></p>
  <p id="score"></p>
@@ -57,7 +60,15 @@
                 if (jsonObject.status == "OK") {
 
                     document.getElementById("questionText").innerHTML = jsonObject.questionText;
+
+                     if (jsonObject.canBeSkipped) {
+                         document.getElementById("skipButton").style.display = "";
+                     }
+                    else {
+                        document.getElementById("skipButton").style.display = "none";
+                     }
                 }
+
 
                 else {
                     document.getElementById("message").innerHTML = jsonObject.errorMessages;
@@ -142,6 +153,34 @@
        function showError(error) {
            document.getElementById("message").innerHTML = "Please allow location access";
        }
+
+
+    function skipQuestion() {
+        fetch("https://codecyprus.org/th/api/skip?session=" + session)
+           .then(response => response.json())
+           .then(jsonObject => {
+               if (jsonObject.status == "OK") {
+                   if (jsonObject.completed) {
+                       document.getElementById("message").innerHTML = "You finished the hunt!";
+                        getScore();
+                   }
+                   else {
+                       document.getElementById("message").innerHTML ="Question skipped";
+                        getQuestion();
+                   }
+
+               }
+                else {
+                    document.getElementById("message").innerHTML = jsonObject.errorMessages;
+               }
+           });
+
+    }
+
+
+
+
+
 
 
 </script>
