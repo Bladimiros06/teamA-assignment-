@@ -62,3 +62,9 @@ Bladimiros: Fixed the location bug
 
 Nikolas: Landing page structure, logo, team section, play link, follow us, SEO, created test and did ten tests
 
+
+
+### 1/12 SEVENTH meeting: started at 11:10
+
+
+Started working on the 8  GitHub issues  
