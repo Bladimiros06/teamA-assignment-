@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Score Test</title>
+</head>
+<body>
+
+<h1>Score Test</h1>
+
+<h2>Manual Testing</h2>
+
+<input id="score" placeholder="Enter a score"  />
+<input type="button" value="Test" onClick="testManual()" />
+
+<p>You sent the score <span id="scoreSent">X</span> and got back the score <span id="scoreReceived">Y</span></p>
+
+<p>Test Result: <span id="testResult">Pending</span></p>
+
+
+
+<hr/>
+
+<h2>Automated testing</h2>
+
+<input type="button" value="Run Auto Tests" onClick="testAuto()" />
+
+<br/>
+
+<table id="test-results-table" border="1">
+    <tr>
+        <th>Input (score)</th>
+        <th>Expected</th>
+        <th>Computed/Actual</th>
+        <th>Passed</th>
+    </tr>
+</table>
+
+<script>
+
+    const scoreElement = document.getElementById('score');
+    const scoreSentElement = document.getElementById('scoreSent');
+    const scoreReceivedElement = document.getElementById('scoreReceived');
+    const testResultElement = document.getElementById('testResult');
+
+    function testManual() {
+        let score = scoreElement.value;
+        scoreSentElement.innerHTML = score;
+
+        const url = `https://codecyprus.org/th/test-api/score?score=${score}`;
+
+        fetch(url)
+            .then(value => value.json())
+            .then(data => {
+                if (data.status === 'OK') {
+                    scoreReceivedElement.innerHTML = data.score;
+
+                    let success = score == data.score;
+                    testResultElement.innerHTML = success ? "✅" : "❌";
+                }
+                else {
+                    alert("ERROR");
+                }
+            });
+
+
+
+
+    }
+
+    async function testAuto() {
+        document.getElementById("test-results-table").innerHTML = "<tr>\n" +
+            "        <th>Input (score)</th>\n" +
+            "        <th>Expected</th>\n" +
+            "        <th>Computed/Actual</th>\n" +
+            "        <th>Passed</th>\n" +
+            "    </tr>";
+
+        let html = "";
+
+        for (i in testPairs) {
+            let pair = testPairs[i];
+            let computed = await testScore(pair.score);
+            let success = computed === pair.expected;
+            html +=
+                "<tr>\n" +
+                "    <td>" + pair.score + "</td>" +
+                "    <td>" + pair.expected + "</td>" +
+                "    <td>" + computed + "</td>" +
+                "    <td><img src='" + (success ? 'correct.png' : 'wrong.png') + "' alt='Success or failed icon'/>" +
+                "</td>";
+        }
+
+        document.getElementById("test-results-table").innerHTML += html;
+
+    }
+
+    let testPairs = [
+        { score: 10, expected: 10 },
+        { score: 0, expected: 0 },
+        { score: -5, expected: -5 },
+        { score: 2000, expected: 1000},
+        { score: -2000, expected: -1000 },
+        { score: "hello", expected: 42 },
+        { score: undefined, expected: 42 }
+    ];
+
+    async function testScore(score) {
+        const url = `https://codecyprus.org/th/test-api/score?score=${score}`;
+        let response = await fetch(url);
+        let data = await response.json();
+        return data.score;
+    }
+
+
+
+</script>
+
+
+</body>
+</html>
