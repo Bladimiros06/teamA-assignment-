@@ -84,3 +84,11 @@ So Nikolas did the issue #6
 
 
 
+
+
+### 2/12 NINTH meeting: started at 9:50 
+
+
+Nikolas will continue his part(tests)
+
+
