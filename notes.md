@@ -86,9 +86,11 @@ So Nikolas did the issue #6
 
 
 
-### 2/12 NINTH meeting: started at 9:50 
+### 2/12 NINTH meeting: started at 9:50  till 11:25
 
 
 Nikolas will continue his part(tests)
+
+Nikolas finished todays meeting by doing a testing hub page/the test plan and his own score test
 
 
