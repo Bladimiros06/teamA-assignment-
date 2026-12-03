@@ -83,3 +83,10 @@ th{
     font-size: 1.2em;
     font-weight: bold;
 }
+
+@media screen and (min-width: 800px) {
+    main {
+        max-width: 500px;
+        margin: auto;
+    }
+}
