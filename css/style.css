@@ -1,6 +1,6 @@
 :root {
     --mainColor: gold;
-    --accentColor: brown;
+    --accentColor: navy;
    --backgroundColor: black;
     --textColor: black;
 }
@@ -48,4 +48,11 @@ main{
     padding: 12px 30px;
     text-decoration: none;
     border-radius: 10px;
+}
+
+input{
+    font-size: 1.2em;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 8px;
 }
