@@ -1,0 +1,51 @@
+:root {
+    --mainColor: gold;
+    --accentColor: brown;
+   --backgroundColor: black;
+    --textColor: black;
+}
+
+body {
+    background: linear-gradient(brown, gold);
+     color: var(--textColor);
+    min-height: 100vh;
+    margin: 0;
+}
+
+a{
+  color: var(--accentColor);
+}
+
+header{
+    background-color: var(--backgroundColor);
+    color: var(--mainColor);
+    text-align: center;
+    padding: 10px;
+}
+
+header image{
+    max-width: 100%;
+    height: auto;
+    width: 180px;
+}
+
+footer{
+    background-color: var(--backgroundColor);
+    color: var(--mainColor);
+    text-align: center;
+    padding: 5px;
+}
+
+main{
+    padding: 10px 20px;
+}
+
+.button{
+    display: inline-block;
+    background-color: var(--mainColor);
+    color: var(--accentColor);
+    font-size: 1.5em;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 10px;
+}
