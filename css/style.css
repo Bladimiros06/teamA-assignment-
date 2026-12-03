@@ -56,3 +56,30 @@ input{
     margin: 5px;
     border-radius: 8px;
 }
+
+h1{
+    text-align: center;
+    color: black;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff8dc;
+}
+
+th, td{
+    border: 1px solid var(--accentColor);
+    padding: 10px;
+    text-align: left;
+}
+
+th{
+    background-color: var(--backgroundColor);
+    color: var(--mainColor);
+}
+
+#message{
+    font-size: 1.2em;
+    font-weight: bold;
+}
