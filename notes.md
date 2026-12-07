@@ -94,3 +94,12 @@ Nikolas will continue his part(tests)
 Nikolas finished todays meeting by doing a testing hub page/the test plan and his own score test
 
 
+
+
+### 3/12 TENTH meeting: started at 13:15 till 15:15
+
+
+Nikolas worked on designing the pages and added posts and vladimiros linked his part of the pages
+
+
+
