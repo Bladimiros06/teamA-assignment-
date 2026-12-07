@@ -90,3 +90,9 @@ th{
         margin: auto;
     }
 }
+
+ ul {
+     color: white;
+     line-height: 1.8;
+     padding-left: 20px;
+ }
