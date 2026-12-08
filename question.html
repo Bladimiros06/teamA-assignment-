@@ -87,6 +87,7 @@
 
                     document.getElementById("questionText").innerHTML = jsonObject.questionText;
                     document.getElementById("answer").value = "";
+                    document.getElementById("answer").type = "text";
                       requiresLocation = jsonObject["requires-location"];
                      if (jsonObject.canBeSkipped) {
                          document.getElementById("skipButton").style.display = "";
