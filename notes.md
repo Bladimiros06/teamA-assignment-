@@ -103,3 +103,11 @@ Nikolas worked on designing the pages and added posts and vladimiros linked his 
 
 
 
+
+### 8/12 ELEVENTH meeting: started at 16:00
+
+
+We going to finish the left overs for our roles
+
+
+
