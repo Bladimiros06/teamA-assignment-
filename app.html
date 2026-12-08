@@ -74,7 +74,11 @@
                  let treasureHunts = jsonObject.treasureHunts;
                  for (let i = 0; i < treasureHunts.length; i++) {
                       let listItem = document.createElement("li");
-                     listItem.innerHTML = "<a href='start.html?uuid=" + treasureHunts[i].uuid + "'>" + treasureHunts[i].name + "</a>";
+                     listItem.innerHTML = "<a href='start.html?uuid=" + treasureHunts[i].uuid +
+                         "'>" + treasureHunts[i].name + "</a>";
+                     listItem.innerHTML = "<a href='start.html?uuid=" + treasureHunts[i].uuid +"'>" +
+                         treasureHunts[i].name + "</a>" + "<br>" + treasureHunts[i].description + "<br>Starts: "  +
+                           new Date(treasureHunts[i].startsOn).toLocaleString();
                      challengesList.appendChild(listItem);
 
 
