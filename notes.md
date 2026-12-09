@@ -111,3 +111,8 @@ Nikolas added a test table and Vladimiros added score for skip/correct/wrong
 
 
 
+
+### 9/12 TWELFTH meeting: started at 16:40 finished at 17:50
+
+
+Nikolas finished with the test results and Vladimiros work on the apps finish
