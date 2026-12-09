@@ -104,10 +104,10 @@ Nikolas worked on designing the pages and added posts and vladimiros linked his 
 
 
 
-### 8/12 ELEVENTH meeting: started at 16:00
+### 8/12 ELEVENTH meeting: started at 16:00 till 17:35
 
 
-We going to finish the left overs for our roles
+Nikolas added a test table and Vladimiros added score for skip/correct/wrong
 
 
 
