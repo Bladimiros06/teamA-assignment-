@@ -87,6 +87,12 @@
 
                 if (jsonObject.status == "OK") {
 
+                    if (jsonObject.completed) {
+                        showGameError("You finished the hunt!");
+                        getScore();
+                        return;
+                    }
+
                     document.getElementById("questionText").innerHTML = jsonObject.questionText;
                     document.getElementById("points").innerHTML = "Correct: " + jsonObject.correctScore +
                         " | Wrong:" + jsonObject.wrongScore + " | Skip:" + jsonObject.skipScore;
@@ -123,7 +129,7 @@
 
 
                 else {
-                    document.getElementById("message").innerHTML = jsonObject.errorMessages;
+                    showGameError(jsonObject.errorMessages);
                 }
 
 
@@ -187,7 +193,7 @@
                           else {
                               document.getElementById("message").innerHTML = "Correct! Next Question!";
                               getQuestion();
-                              getScore;
+                              getScore();
                           }
                       }
 
@@ -198,7 +204,7 @@
 
                   }
                   else {
-                      document.getElementById("message").innerHTML = jsonObject.errorMessages;
+                      showGameError(jsonObject.errorMessages);
                   }
 
 
@@ -227,7 +233,7 @@
 
                     document.getElementById("score").innerHTML = "Your score: " + jsonObject.score;
                 } else {
-                    document.getElementById("message").innerHTML = jsonObject.errorMessages;
+                    console.log(jsonObject.errorMessages);
                 }
             });
     }
@@ -273,13 +279,19 @@
 
                }
                 else {
-                    document.getElementById("message").innerHTML = jsonObject.errorMessages;
+                    showGameError(jsonObject.errorMessages);
                }
            });
 
     }
 
-
+ function showGameError(errorText) {
+      document.getElementById("textbox").style.display = "none";
+      document.getElementById("booleanButtons").style.display= "none";
+      document.getElementById("mcqButtons").style.display = "none";
+      document.getElementById("skipButton").style.display = "none";
+      document.getElementById("message").innerHTML = errorText + "<br><a href='app.html'>Start a new game</a>";
+ }
 
 
 
