@@ -286,6 +286,8 @@
     }
 
  function showGameError(errorText) {
+       document.getElementById("questionText").innerHTML = "";
+       document.getElementById("points").innerHTML = "";
       document.getElementById("textbox").style.display = "none";
       document.getElementById("booleanButtons").style.display= "none";
       document.getElementById("mcqButtons").style.display = "none";
