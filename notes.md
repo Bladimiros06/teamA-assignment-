@@ -116,3 +116,11 @@ Nikolas added a test table and Vladimiros added score for skip/correct/wrong
 
 
 Nikolas finished with the test results and Vladimiros work on the apps finish
+
+
+
+
+### 10/12 LAST meeting: 
+
+
+We added google analytics tafs
